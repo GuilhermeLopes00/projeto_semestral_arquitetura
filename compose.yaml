@@ -1,0 +1,25 @@
+services:
+  banco:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: jogos
+      POSTGRES_PASSWORD: jogos
+      POSTGRES_DB: jogos
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: pg_isready -h localhost -U jogos
+      interval: 2s
+      retries: 15
+
+  api:
+    build: .
+    env_file: .env
+    ports:
+      - "3000:3000"
+    depends_on:
+      banco:
+        condition: service_healthy
+
+volumes:
+  dados:

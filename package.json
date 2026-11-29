@@ -1,0 +1,27 @@
+{
+  "name": "biblioteca-de-jogos",
+  "version": "1.0.0",
+  "description": "Biblioteca de Jogos — Trabalho Semestral de Arquitetura de Software (Organização A: monolito em camadas)",
+  "main": "src/server.ts",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "seed": "tsx src/database/seed.ts",
+    "start": "tsx src/database/seed.ts && tsx src/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "inversify": "^7.11.0",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^0.3.31"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.25",
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}
